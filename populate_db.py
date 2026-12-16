@@ -340,7 +340,44 @@ ACTORS = [
             {"title": "Modern Love",              "year": 2019, "genre": "Drama Series", "role": "Lexi"},
         ]
     },
+    {
+        "name": "Dwayne Johnson",
+        "dob": "1972-05-02",
+        "nationality": "American",
+        "image": "actor_images/Dwayne_Johnson.jpg",
+        "films": [
+            {"title": "Fast & Furious 6",         "year": 2013, "genre": "Action",       "role": "Luke Hobbs"},
+            {"title": "Hobbs & Shaw",             "year": 2019, "genre": "Action",       "role": "Luke Hobbs"},
+            {"title": "Jumanji: Welcome to the Jungle", "year": 2017, "genre": "Adventure", "role": "Dr Smolder Bravestone"},
+            {"title": "Jumanji: The Next Level",  "year": 2019, "genre": "Adventure",    "role": "Dr Smolder Bravestone"},
+            {"title": "Moana",                    "year": 2016, "genre": "Musical",      "role": "Maui"},
+            {"title": "Moana 2",                  "year": 2024, "genre": "Musical",      "role": "Maui"},
+            {"title": "Black Adam",               "year": 2022, "genre": "Action",       "role": "Black Adam"},
+            {"title": "Red Notice",               "year": 2021, "genre": "Action",       "role": "John Hartley"},
+            {"title": "San Andreas",              "year": 2015, "genre": "Action",       "role": "Ray Gaines"},
+            {"title": "Jungle Cruise",            "year": 2021, "genre": "Adventure",    "role": "Frank Wolff"},
+            {"title": "The Scorpion King",        "year": 2002, "genre": "Action",       "role": "Mathayus"},
+            {"title": "Central Intelligence",     "year": 2016, "genre": "Comedy",       "role": "Bob Stone"},
+            {"title": "Ballers",                  "year": 2015, "genre": "Drama Series", "role": "Spencer Strasmore"},
+            {"title": "Young Rock",               "year": 2021, "genre": "Drama Series", "role": "Himself"},
+        ]
+    },
 ]
+
+def get_or_insert_actor(cursor, actor):
+    """Insert an actor if it doesn't exist, return its ID."""
+    cursor.execute(
+        "SELECT actor_id FROM actors WHERE name = ? AND dob = ?",
+        (actor["name"], actor["dob"])
+    )
+    row = cursor.fetchone()
+    if row:
+        return row[0]
+    cursor.execute(
+        "INSERT INTO actors (name, dob, nationality, face_encoding) VALUES (?, ?, ?, ?)",
+        (actor["name"], actor["dob"], actor["nationality"], actor.get("face_encoding"))
+    )
+    return cursor.lastrowid
 
 def get_or_insert_film(cursor, film):
     """Insert a film if it doesn't exist, return its ID."""
@@ -376,11 +413,11 @@ def populate():
         encoding = encodings[0]
         encoding_blob = encoding.tobytes()
 
+        actor_id = get_or_insert_actor(cursor, actor)
         cursor.execute(
-            "INSERT INTO actors (name, dob, nationality, face_encoding) VALUES (?, ?, ?, ?)",
-            (actor["name"], actor["dob"], actor["nationality"], encoding_blob)
+            "UPDATE actors SET face_encoding = ? WHERE actor_id = ?",
+            (encoding_blob, actor_id)
         )
-        actor_id = cursor.lastrowid
 
         for film in actor["films"]:
             film_id = get_or_insert_film(cursor, film)

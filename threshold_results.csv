@@ -1,0 +1,9 @@
+Group,Photo,Closest actor,Distance
+known,Tom_Holland.jpg,Tom Holland,0.423
+known,Tom_Holland_2.jpg,Tom Holland,0.409
+known,Zendaya.jpg,Zendaya,0.471
+known,Zendaya_2.jpg,Zendaya,0.401
+unknown,Anthony_Mackie.jpg,Michael B Jordan,0.814
+unknown,Anthony_Mackie_2.jpg,Michael B Jordan,0.797
+unknown,Florence_Pugh.jpg,Zendaya,0.719
+unknown,Florence_Pugh_2.jpg,Zendaya,0.653

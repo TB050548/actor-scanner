@@ -10,6 +10,7 @@ os.makedirs(icons_dir, exist_ok=True)
 
 print(f"Loading logo from: {logo_path}")
 logo = Image.open(logo_path).convert("RGBA")
+
 print(f"Logo size: {logo.size}")
 
 sizes = [72, 96, 128, 144, 152, 192, 384, 512]
