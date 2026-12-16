@@ -66,10 +66,12 @@ def upload():
 
     # Validation check 1 — no file submitted
     if not image or image.filename == "":
+        print("REJECTED: no file received", flush=True)
         return redirect(url_for("scanner"))
 
     # Validation check 2 — wrong file type
     if not allowed_file(image.filename):
+        print("REJECTED: file type", image.filename, flush=True)
         return redirect(url_for("scanner"))
 
     filename = secure_filename(image.filename)
@@ -78,12 +80,14 @@ def upload():
 
     # Validation check 3 — image resolution too low
     if not validate_image_resolution(save_path):
-        os.remove(save_path)    
+        print("REJECTED: resolution or unreadable", image.filename, flush=True)
+        os.remove(save_path)
         return redirect(url_for("scanner"))
 
-    # Store the path in session for the recognition step
+    print("ACCEPTED:", image.filename, flush=True)
     session["uploaded_image"] = save_path
     return redirect(url_for("loading"))
+
 
 from recognition import preprocess_image, detect_face_locations, extract_face_encoding, find_best_match
 from database import setup_database, load_all_actor_encodings, get_actor_details, get_filmography
