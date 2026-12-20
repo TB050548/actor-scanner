@@ -1,0 +1,38 @@
+test,item,detail,value,result
+accuracy,Anne_Hathaway.jpg,Anne Hathaway,0.377,Correct
+accuracy,Anne_Hathaway_2.jpg,Anne Hathaway,0.380,Correct
+accuracy,Emily_Blunt.jpg,Emily Blunt,0.365,Correct
+accuracy,Emily_Blunt_2.jpg,Emily Blunt,0.448,Correct
+accuracy,Simu_Liu.jpg,Simu Liu,0.248,Correct
+accuracy,Simu_Liu_2.jpg,Simu Liu,0.254,Correct
+accuracy,Tom_Holland.jpg,Tom Holland,0.423,Correct
+accuracy,Tom_Holland_2.jpg,Tom Holland,0.409,Correct
+accuracy,Zendaya.jpg,Zendaya,0.471,Correct
+accuracy,Zendaya_2.jpg,Zendaya,0.401,Correct
+accuracy_total,,,,10/10
+detection,Anne_Hathaway.jpg,,,Face detected
+detection,Chris_Evans.jpg,,,Face detected
+detection,Chris_Hemsworth.jpg,,,Face detected
+detection,Dwayne_Johnson.jpg,,,Face detected
+detection,Emily_Blunt.jpg,,,Face detected
+detection,Gemma_Chan.jpg,,,Face detected
+detection,Henry_Golding.jpg,,,Face detected
+detection,Jennifer_Lawrence.jpg,,,Face detected
+detection,Johnny_Depp.jpg,,,Face detected
+detection,Matt_Damon.jpg,,,Face detected
+detection,Meryl_Streep.jpg,,,Face detected
+detection,Michael_B_Jordan.jpg,,,Face detected
+detection,Michelle_Yeoh.jpg,,,Face detected
+detection,Sandra_Bullock.jpg,,,Face detected
+detection,Sandra_Oh.jpg,,,Face detected
+detection,Simu_Liu.jpg,,,Face detected
+detection,Sofia_Carson.jpg,,,Face detected
+detection,Tom_Cruise.jpg,,,Face detected
+detection,Tom_Holland.jpg,,,Face detected
+detection,Zendaya.jpg,,,Face detected
+detection,poor_lighting.jpg,,,Face detected
+detection_total,,,,21/21
+speed,actor details,100,0.0007,0.0044
+speed,filmography,100,0.0007,0.0018
+speed,name search,100,0.0006,0.0013
+speed_total,,300,0.0006,

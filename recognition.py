@@ -4,7 +4,7 @@ import numpy
 
 TARGET_WIDTH = 500
 NUM_UPSAMPLINGS = 1
-MATCH_THRESHOLD = 0.65   # Maximum Euclidean distance to accept a match
+MATCH_THRESHOLD = 0.60   # Maximum Euclidean distance to accept a match
 
 def preprocess_image(image_path):
     image = cv2.imread(image_path)
